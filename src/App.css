@@ -1,0 +1,223 @@
+/* Hero Section */
+.hero {
+  position: relative;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* RTL so text on right if possible, or center */
+  background-image: url('/hero-bg.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 2rem 5%;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(253, 251, 247, 0.4) 0%, rgba(253, 251, 247, 0.95) 70%, rgba(253, 251, 247, 1) 100%);
+}
+
+@media (max-width: 768px) {
+  .hero::before {
+    background: linear-gradient(0deg, rgba(253, 251, 247, 1) 0%, rgba(253, 251, 247, 0.85) 60%, rgba(253, 251, 247, 0.3) 100%);
+  }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+}
+
+.hero-title {
+  font-size: 3rem;
+  color: var(--color-taupe);
+  margin-bottom: 1rem;
+}
+
+.hero-subtitle {
+  font-size: 1.5rem;
+  color: var(--color-gold);
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+
+.hero-text {
+  font-size: 1.125rem;
+  margin-bottom: 2rem;
+  color: var(--color-text-dark);
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.trust-line {
+  font-size: 0.9rem;
+  color: var(--color-text-light);
+  font-weight: 500;
+}
+
+/* Cards Base */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid rgba(210, 191, 169, 0.2); /* very soft stone border */
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Problem Cards */
+.problem-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.problem-icon {
+  color: #D32F2F; /* Soft muted red/orange for pain point? The prompt said calm. Muted taupe is better */
+  color: var(--color-gold);
+  background: var(--color-ivory);
+  padding: 0.5rem;
+  border-radius: var(--radius-md);
+}
+
+.problem-text {
+  font-weight: 500;
+  color: var(--color-text-dark);
+}
+
+/* Solution Cards */
+.solution-icon-wrapper {
+  background: var(--color-sand);
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  margin-bottom: 1.5rem;
+  color: var(--color-taupe);
+}
+
+.solution-title {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Coverage Chips */
+.chips-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.chip {
+  background: var(--color-sand);
+  color: var(--color-taupe);
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Steps */
+.step-item {
+  text-align: center;
+  position: relative;
+}
+
+.step-number {
+  width: 60px;
+  height: 60px;
+  background: var(--color-taupe);
+  color: var(--color-white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 auto 1.5rem;
+  box-shadow: var(--shadow-md);
+}
+
+.step-title {
+  font-size: 1.25rem;
+  color: var(--color-text-dark);
+}
+
+/* Trust List */
+.trust-list {
+  list-style: none;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.trust-list li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--color-sand);
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.trust-list li:last-child {
+  border-bottom: none;
+}
+
+/* Final CTA */
+.final-cta {
+  background: var(--color-sand); /* Sand background to stand out */
+  text-align: center;
+  border-radius: var(--radius-xl);
+  padding: 4rem 2rem;
+  margin-bottom: 5rem; /* space for sticky bar */
+}
+
+/* Sticky Mobile Bar */
+.sticky-cta {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: var(--color-white);
+  box-shadow: 0 -4px 10px rgba(0,0,0,0.05);
+  display: flex;
+  padding: 0.75rem 1rem;
+  gap: 1rem;
+  z-index: 50;
+}
+
+.sticky-cta .btn {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+}
+
+@media (max-width: 768px) {
+  .hero-buttons {
+    flex-direction: column;
+  }
+}
